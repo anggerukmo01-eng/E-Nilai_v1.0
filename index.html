@@ -1,0 +1,2997 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>e-Nilai SD Negeri 1 Gerduren 2026</title>
+  <meta name="theme-color" content="#1a6b3c">
+  
+  <style>
+    :root {
+      --primary: #1a6b3c;
+      --primary-light: #2d9e5f;
+      --primary-dark: #12502d;
+      --accent: #f59e0b;
+      --accent-light: #fbbf24;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --info: #0284c7;
+      --success: #16a34a;
+
+      --bg: #f0f4f1;
+      --surface: #ffffff;
+      --surface2: #f8faf9;
+      --border: #d1ddd4;
+      --border-light: #e8f0ea;
+
+      --text-primary: #1a2e1f;
+      --text-secondary: #4a6651;
+      --text-muted: #8aab90;
+      --text-white: #ffffff;
+
+      --sidebar-w: 260px;
+      --header-h: 64px;
+      --radius: 10px;
+      --radius-sm: 6px;
+      --shadow: 0 1px 3px rgba(26,107,60,0.1), 0 2px 8px rgba(26,107,60,0.06);
+      --shadow-lg: 0 10px 25px -5px rgba(26,107,60,0.1), 0 8px 10px -6px rgba(26,107,60,0.1);
+      --transition: all 0.25s ease;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f1712;
+      --surface: #18221c;
+      --surface2: #1e2b23;
+      --border: #2e3f34;
+      --border-light: #243329;
+      --text-primary: #f0f4f1;
+      --text-secondary: #abc4b2;
+      --text-muted: #6b8a73;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color var(--transition);
+    }
+
+    #loginPage {
+      background: linear-gradient(135deg, #0d4a25 0%, #1a6b3c 50%, #12864a 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 9999;
+    }
+
+    .login-container {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      padding: 40px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      text-align: center;
+      animation: fadeInUp 0.5s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .login-header h2 {
+      color: #0d4a25;
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .login-header p {
+      color: #4a6651;
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #334e3a;
+      margin-bottom: 6px;
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px 12px 42px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(26,107,60,0.15);
+    }
+
+    .login-options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      margin-bottom: 25px;
+      color: #4a6651;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .btn-login {
+      width: 100%;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.2s;
+    }
+
+    .btn-login:hover {
+      background: var(--primary-light);
+    }
+
+    .error-alert {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .error-alert.show {
+      display: flex;
+    }
+
+    #appPage {
+      display: none;
+      min-height: 100vh;
+    }
+
+    .app-wrapper {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      background-color: var(--surface);
+      border-right: 1px solid var(--border);
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    .sidebar-brand {
+      height: var(--header-h);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-logo {
+      font-size: 24px;
+    }
+
+    .sidebar-title h1 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .sidebar-title span {
+      font-size: 10px;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .sidebar-menu {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 12px;
+    }
+
+    .menu-section {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      margin: 16px 0 8px 12px;
+    }
+
+    .menu-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 4px;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .menu-link:hover, .menu-link.active {
+      background-color: var(--border-light);
+      color: var(--primary);
+    }
+
+    .menu-link.active {
+      font-weight: 600;
+      border-left: 3px solid var(--primary);
+    }
+
+    .sidebar-footer {
+      padding: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .sidebar-school {
+      background-color: var(--surface2);
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .main-content {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      transition: var(--transition);
+    }
+
+    .header {
+      height: var(--header-h);
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 99;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+
+    .header-breadcrumb {
+      font-size: 14px;
+    }
+
+    .header-breadcrumb span {
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .btn-icon {
+      background: none;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--text-secondary);
+      padding: 6px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .btn-icon:hover {
+      background-color: var(--border-light);
+    }
+
+    .header-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-left: 16px;
+      border-left: 1px solid var(--border);
+    }
+
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: var(--primary-light);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    .user-info {
+      font-size: 13px;
+    }
+
+    .user-info .name {
+      font-weight: 600;
+    }
+
+    .user-info .role {
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+
+    .page-content {
+      padding: 24px;
+      flex: 1;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      gap: 16px;
+    }
+
+    .page-title h2 {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .page-title p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background-color: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-light);
+    }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .stat-details h3 {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .stat-details .value {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .card {
+      background-color: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .btn-primary { background-color: var(--primary); color: white; }
+    .btn-primary:hover { background-color: var(--primary-light); }
+    .btn-secondary { background-color: var(--surface2); border-color: var(--border); color: var(--text-primary); }
+    .btn-secondary:hover { background-color: var(--border-light); }
+    .btn-danger { background-color: var(--danger); color: white; }
+    .btn-danger:hover { opacity: 0.9; }
+    .btn-warning { background-color: var(--warning); color: white; }
+    .btn-warning:hover { opacity: 0.9; }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    th {
+      background-color: var(--surface2);
+      color: var(--text-secondary);
+      font-weight: 600;
+      padding: 12px 16px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-light);
+      color: var(--text-primary);
+    }
+
+    tr:hover td {
+      background-color: var(--surface2);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .form-control, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-control:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(26,107,60,0.1);
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast {
+      background-color: var(--surface);
+      color: var(--text-primary);
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      border-left: 4px solid var(--primary);
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: slideIn 0.3s forwards;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.4);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal {
+      background-color: var(--surface);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 600px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-body {
+      padding: 20px;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+
+    .modal-footer {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      :root { --sidebar-w: 0px; }
+      .sidebar { transform: translateX(-260px); width: 260px; }
+      .sidebar.open { transform: translateX(0); }
+      .main-content { margin-left: 0; }
+      .header-toggle { display: flex; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .page-header { flex-direction: column; align-items: stretch; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: 1fr; }
+      .page-content { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================
+       HALAMAN LOGIN (login.html)
+       ========================================== -->
+  <div id="loginPage">
+    <div class="login-container">
+      <div class="login-header">
+        <h2>e-NILAI SD</h2>
+        <p>SD Negeri 1 Gerduren - Dashboard Utama</p>
+      </div>
+
+      <div class="error-alert" id="errorMsg">
+        <span class="error-icon">⚠️</span>
+        <span id="errorText">Gagal masuk sistem.</span>
+      </div>
+
+      <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <div class="input-wrapper">
+            <span class="input-icon">👤</span>
+            <input type="text" id="username" placeholder="Masukkan username (contoh: guru1)" required autocomplete="username">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-wrapper">
+            <span class="input-icon">🔑</span>
+            <input type="password" id="password" value="123456" placeholder="Masukkan password" required autocomplete="current-password">
+          </div>
+        </div>
+
+        <div class="login-options">
+          <label class="checkbox-label">
+            <input type="checkbox" id="rememberMe" checked>
+            <span>Ingat Saya</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn-login" id="submitBtn">
+          <span id="loginIcon">🚀</span>
+          <span id="loginText">Masuk ke Sistem</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       SISTEM UTAMA (layout.html + app.js)
+       ========================================== -->
+  <div id="appPage">
+    <div class="app-wrapper">
+      <!-- SIDEBAR -->
+      <aside class="sidebar" id="appSidebar"></aside>
+
+      <!-- KONTEN UTAMA -->
+      <div class="main-content">
+        <!-- HEADER -->
+        <header class="header">
+          <div class="header-left">
+            <button class="header-toggle" onclick="toggleMobileSidebar()">☰</button>
+            <div class="header-breadcrumb">
+              <strong id="pageTitle">Dashboard</strong>
+              <span id="pageSub"> · Selamat Datang</span>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button class="btn-icon" onclick="App.toggleTheme()" title="Ganti Tema">🌙</button>
+            <div class="header-user">
+              <div class="user-avatar" id="avatarLetter">A</div>
+              <div class="user-info">
+                <div class="name" id="userNameHeader">User</div>
+                <div class="role" id="userRoleHeader">Guru Kelas</div>
+              </div>
+            </div>
+            <button class="btn-icon" onclick="App.logout()" title="Keluar">🚪</button>
+          </div>
+        </header>
+
+        <!-- KONTEN HALAMAN DINAMIS -->
+        <main class="page-content" id="pageContent"></main>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTAINER UNTUK CETAK RAPOR SAJA -->
+  <div id="printArea" style="display: none;"></div>
+
+  <!-- MODAL GLOBAL -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="card-title" id="modalTitle">Judul Modal</h3>
+        <button class="btn-icon" onclick="App.closeModal()">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ==========================================
+       4. JAVASCRIPT LOGIC
+       ========================================== -->
+  <script>
+    // Global App State
+    let currentActivePage = 'dashboard';
+
+    // Helper untuk Sidebar Mobile Toggle
+    function toggleMobileSidebar() {
+      document.getElementById('appSidebar').classList.toggle('open');
+    }
+
+    /* ==========================================
+       DATA LAYER (Berdasarkan data.js & Revisi User)
+       ========================================== */
+    const DB = (function() {
+      const KEY = 'enilai_db_v1'; // Update key to prevent cache clash
+
+      const DEFAULTS = {
+        pengaturan: {
+          namaSekolah: 'SD NEGERI 1 GERDUREN',
+          npsn: '20302352',
+          alamat: 'JL. Balai Desa Gerduren RT 02 RW 07',
+          desa: 'Gerduren',
+          kecamatan: 'Purwojati',
+          kabupaten: 'Banyumas',
+          provinsi: 'Jawa Tengah',
+          tahunPelajaran: '2025/2026',
+          semesterAktif: '1',
+          kkm: 75,
+          predikatA: 90,
+          predikatB: 75,
+          predikatC: 60,
+          logo: '',       // Base64 logo
+          ttdWali: '',    // Base64 TTD Wali Kelas
+          ttdKepsek: '',  // Base64 TTD Kepala Sekolah
+          tanggalRapor: '2026-06-20'
+        },
+        users: [
+          { id: 'U001', username: 'admin', role: 'Administrator', nama: 'Administrator', nip: '-', jk: 'L', noHp: '-' },
+          { id: 'U002', username: 'guru1', role: 'Guru Kelas', nama: 'Zaenul Kirom Anggi Pamukti, S.Pd.SD', nip: '198904122019031008', jk: 'L', noHp: '081234567890' },
+          { id: 'U003', username: 'kepsek', role: 'Kepala Sekolah', nama: 'Yudhy Idapriyanto, S.Pd.', nip: '197503151999031002', jk: 'L', noHp: '081298765432' },
+          { id: 'U004', username: 'guru2', role: 'Guru Mapel', nama: 'Bapak Ahmad Faisal, S.Pd.', nip: '198205122009021003', jk: 'L', noHp: '081344556677' },
+        ],
+        kelas: [
+          { id: 'K001', nama: 'Kelas 1', waliKelas: 'U002' },
+          { id: 'K002', nama: 'Kelas 2', waliKelas: 'U002' },
+          { id: 'K003', nama: 'Kelas 3', waliKelas: 'U004' },
+          { id: 'K004', nama: 'Kelas 4', waliKelas: 'U002' },
+          { id: 'K005', nama: 'Kelas 5', waliKelas: 'U004' },
+          { id: 'K006', nama: 'Kelas 6', waliKelas: 'U003' },
+        ],
+        siswa: [
+          { id: 'S001', nis: '252601001', nisn: '0151234501', nama: 'Atha Zafran Ramadhan', jk: 'L', kelas: 'K001' },
+          { id: 'S002', nis: '252601002', nisn: '0151234502', nama: 'Cakra Abiyasa', jk: 'L', kelas: 'K001' },
+          { id: 'S003', nis: '252601003', nisn: '0151234503', nama: 'Delia Zahra Salsabila', jk: 'P', kelas: 'K001' },
+          { id: 'S004', nis: '252601004', nisn: '0151234504', nama: 'Elvano Akmal Dwitama', jk: 'L', kelas: 'K001' },
+          { id: 'S005', nis: '252601005', nisn: '0151234505', nama: 'Fajar Askari Ramdani', jk: 'L', kelas: 'K001' },
+          { id: 'S006', nis: '252601006', nisn: '0151234506', nama: 'Farra Aysha Azzahra', jk: 'P', kelas: 'K001' },
+          { id: 'S007', nis: '252601007', nisn: '0151234507', nama: 'Fauziah Hasni Faiq Syarif', jk: 'P', kelas: 'K001' },
+          { id: 'S008', nis: '252601008', nisn: '0151234508', nama: 'Fellisa Putri Hidayat', jk: 'P', kelas: 'K001' },
+          { id: 'S009', nis: '252601009', nisn: '0151234509', nama: 'Ghali Nufail Tsamaradanie', jk: 'L', kelas: 'K001' },
+          { id: 'S010', nis: '252601010', nisn: '0151234510', nama: 'Gilang Arjuna Ramadhan', jk: 'L', kelas: 'K001' },
+          { id: 'S011', nis: '252601011', nisn: '0151234511', nama: 'Hafit Ramadhani Safutra', jk: 'L', kelas: 'K001' },
+          { id: 'S012', nis: '252601012', nisn: '0151234512', nama: 'Kesya Lutfia Alhanisputri', jk: 'P', kelas: 'K001' },
+          { id: 'S013', nis: '252601013', nisn: '0151234513', nama: 'Maulana Yusuf Alfarizqi', jk: 'L', kelas: 'K001' },
+          { id: 'S014', nis: '252601014', nisn: '0151234514', nama: 'Muhammad Abdilah Muzaqi', jk: 'L', kelas: 'K001' },
+          { id: 'S015', nis: '252601015', nisn: '0151234515', nama: 'Rafasya Alvin Faaz', jk: 'L', kelas: 'K001' },
+          { id: 'S016', nis: '252601016', nisn: '0151234516', nama: 'Randy Prasetya', jk: 'L', kelas: 'K001' },
+          { id: 'S017', nis: '252601017', nisn: '0151234517', nama: 'Rivandra Luja Anugrah', jk: 'L', kelas: 'K001' },
+          { id: 'S018', nis: '252601018', nisn: '0151234518', nama: 'Wisnu Arya Kencana', jk: 'L', kelas: 'K001' },
+          { id: 'S019', nis: '252601019', nisn: '0151234519', nama: 'Yusuf Afka Riansyah', jk: 'L', kelas: 'K001' }
+        ],
+        mapel: [
+          { id: 'M001', nama: 'Pendidikan Pancasila', singkatan: 'PP', kelompok: 'A', kkm: 75 },
+          { id: 'M002', nama: 'Bahasa Indonesia', singkatan: 'BI', kelompok: 'A', kkm: 75 },
+          { id: 'M003', nama: 'Matematika', singkatan: 'MTK', kelompok: 'A', kkm: 70 },
+          { id: 'M004', nama: 'IPAS', singkatan: 'IPAS', kelompok: 'A', kkm: 75 },
+          { id: 'M005', nama: 'Seni Musik', singkatan: 'Seni', kelompok: 'B', kkm: 70 },
+          { id: 'M006', nama: 'Pendidikan Jasmani, Olahraga, dan Kesehatan', singkatan: 'PJOK', kelompok: 'B', kkm: 75 },
+          { id: 'M007', nama: 'Bahasa Inggris', singkatan: 'BING', kelompok: 'B', kkm: 65 },
+        ],
+        nilai: [
+          { siswaId: 'S001', mapelId: 'M001', kelas: 'K001', semester: '1', tp: [85, 80], slm: [82], sas: 80, nilaiAkhir: 81, predikat: 'B' },
+          { siswaId: 'S001', mapelId: 'M002', kelas: 'K001', semester: '1', tp: [75, 78], slm: [80], sas: 78, nilaiAkhir: 78, predikat: 'B' },
+          { siswaId: 'S002', mapelId: 'M001', kelas: 'K001', semester: '1', tp: [90, 95], slm: [92], sas: 90, nilaiAkhir: 91, predikat: 'A' },
+        ],
+        absensi: [
+          { siswaId: 'S001', kelas: 'K001', semester: '1', sakit: 1, izin: 0, alfa: 0 },
+          { siswaId: 'S002', kelas: 'K001', semester: '1', sakit: 0, izin: 2, alfa: 0 },
+        ],
+        ekskul: [
+          { id: 'E001', siswaId: 'S001', kegiatan: 'Pramuka', nilai: 'A', keterangan: 'Sangat aktif dalam kegiatan kepramukaan dan mandiri.' },
+          { id: 'E002', siswaId: 'S002', kegiatan: 'Pramuka', nilai: 'A', keterangan: 'Menunjukkan disiplin tinggi dan kepemimpinan regu.' }
+        ],
+        kenaikan: [
+          { siswaId: 'S001', status: 'Naik', targetKelas: 'Kelas 2' }
+        ],
+        kegiatanActivity: [
+          { id: 'A001', type: 'LOGIN', category: 'Sistem', desc: 'Admin telah masuk ke sistem', user: 'admin', timestamp: new Date().toISOString() }
+        ]
+      };
+
+      function getDB() {
+        const data = localStorage.getItem(KEY);
+        if (!data) {
+          saveDB(DEFAULTS);
+          return DEFAULTS;
+        }
+        try {
+          return JSON.parse(data);
+        } catch (e) {
+          return DEFAULTS;
+        }
+      }
+
+      function saveDB(data) {
+        localStorage.setItem(KEY, JSON.stringify(data));
+      }
+
+      return {
+        getDB,
+        saveDB
+      };
+    })();
+
+    /* ==========================================
+       SISTEM PENULISAN RIWAYAT (AUDIT LOG HELPER)
+       ========================================== */
+    function logKegiatan(kategori, deskripsi) {
+      const db = DB.getDB();
+      const session = App.getSession() || { name: 'System', username: 'system' };
+      const newId = 'A' + String(db.kegiatanActivity.length + 1).padStart(3, '0');
+      
+      db.kegiatanActivity.unshift({
+        id: newId,
+        type: 'ACTION',
+        category: kategori,
+        desc: deskripsi,
+        user: session.name || session.username,
+        timestamp: new Date().toISOString()
+      });
+      DB.saveDB(db);
+    }
+
+    /* ==========================================
+       SISTEM LAYOUTING (layout.js)
+       ========================================== */
+    const Layout = (function() {
+      const NAV_ITEMS = [
+        { section: 'UTAMA' },
+        { page: 'dashboard', icon: '🏠', label: 'Dashboard' },
+        { section: 'DATA MASTER' },
+        { page: 'siswa', icon: '👨‍🎓', label: 'Data Siswa' },
+        { page: 'guru', icon: '👩‍🏫', label: 'Data Guru' },
+        { page: 'kelas', icon: '🏫', label: 'Kelas' },
+        { page: 'mapel', icon: '📚', label: 'Mata Pelajaran' },
+        { section: 'PENILAIAN' },
+        { page: 'nilai', icon: '📝', label: 'Input Nilai' },
+        { page: 'absensi', icon: '📅', label: 'Absensi' },
+        { page: 'ekskul', icon: '🏆', label: 'Ekstrakurikuler' },
+        { section: 'OUTPUT' },
+        { page: 'rapor', icon: '📄', label: 'Rapor Digital' },
+        { section: 'SISTEM' },
+        { page: 'pengaturan', icon: '⚙️', label: 'Pengaturan' },
+        { page: 'riwayat', icon: '📋', label: 'Riwayat Aktivitas' },
+        { page: 'about', icon: 'ℹ️', label: 'Tentang Aplikasi' },
+      ];
+
+      function buildSidebar() {
+        let html = `
+          <div class="sidebar-brand">
+            <div class="sidebar-logo">🎓</div>
+            <div class="sidebar-title">
+              <h1>e-NILAI SD</h1>
+              <span>Kurikulum Merdeka 2026</span>
+            </div>
+          </div>
+          <div class="sidebar-menu">
+        `;
+
+        NAV_ITEMS.forEach(item => {
+          if (item.section) {
+            html += `<div class="menu-section">${item.section}</div>`;
+          } else {
+            const isActive = currentActivePage === item.page ? 'active' : '';
+            html += `
+              <a class="menu-link ${isActive}" onclick="App.navigateTo('${item.page}')">
+                <span>${item.icon}</span>
+                <span>${item.label}</span>
+              </a>
+            `;
+          }
+        });
+
+        const db = DB.getDB();
+        const p = db.pengaturan;
+
+        html += `
+          </div>
+          <div class="sidebar-footer">
+            <div class="sidebar-school" id="sidebarSchool">
+              <strong>${p.namaSekolah}</strong>
+              <span>TP: ${p.tahunPelajaran} · Sem ${p.semesterAktif}</span>
+            </div>
+            <div style="text-align: center; font-size: 10px; color: var(--text-muted); margin-top: 8px; font-weight: 500;">
+              e-nilai 1.0
+            </div>
+          </div>
+        `;
+        return html;
+      }
+
+      function updateSidebarHTML() {
+        const s = document.getElementById('appSidebar');
+        if (s) s.innerHTML = buildSidebar();
+      }
+
+      return {
+        updateSidebarHTML
+      };
+    })();
+
+    /* ==========================================
+       MAIN APP MODULE (app.js)
+       ========================================== */
+    const App = (function() {
+      
+      function getSession() {
+        try {
+          const s = JSON.parse(localStorage.getItem('enilai_session'));
+          if (s && s.expires > Date.now()) return s;
+          return null;
+        } catch(e) { return null; }
+      }
+
+      function requireAuth() {
+        const session = getSession();
+        if (!session) {
+          document.getElementById('loginPage').style.display = 'flex';
+          document.getElementById('appPage').style.display = 'none';
+          return null;
+        }
+        
+        document.getElementById('loginPage').style.display = 'none';
+        document.getElementById('appPage').style.display = 'block';
+        return session;
+      }
+
+      function logout() {
+        logKegiatan('Sistem', 'User melakukan logout dari sistem.');
+        localStorage.removeItem('enilai_session');
+        requireAuth();
+        toast('Berhasil keluar.', 'info');
+      }
+
+      function initTheme() {
+        const theme = localStorage.getItem('enilai_theme') || 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+      }
+
+      function toggleTheme() {
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('enilai_theme', next);
+      }
+
+      function toast(msg, type = 'success') {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+        const div = document.createElement('div');
+        div.className = `toast toast-${type}`;
+        
+        let icon = '✅';
+        if (type === 'danger') icon = '❌';
+        if (type === 'warning') icon = '⚠️';
+        if (type === 'info') icon = 'ℹ️';
+
+        div.innerHTML = `<span>${icon}</span><span>${msg}</span>`;
+        container.appendChild(div);
+        setTimeout(() => div.remove(), 4000);
+      }
+
+      function openModal(title, contentHtml, footerHtml = '') {
+        document.getElementById('modalTitle').textContent = title;
+        document.getElementById('modalBody').innerHTML = contentHtml;
+        document.getElementById('modalFooter').innerHTML = footerHtml;
+        document.getElementById('modalBackdrop').style.display = 'flex';
+      }
+
+      function closeModal() {
+        document.getElementById('modalBackdrop').style.display = 'none';
+      }
+
+      function initHeader(session) {
+        document.getElementById('userNameHeader').textContent = session.name || session.username;
+        document.getElementById('userRoleHeader').textContent = session.role || 'User';
+        document.getElementById('avatarLetter').textContent = (session.name || session.username).charAt(0).toUpperCase();
+      }
+
+      function navigateTo(pageId) {
+        currentActivePage = pageId;
+        Layout.updateSidebarHTML();
+        
+        const capitalized = pageId.charAt(0).toUpperCase() + pageId.slice(1);
+        let dynamicTitle = capitalized;
+        if (capitalized === 'Mapel') dynamicTitle = 'Mata Pelajaran';
+        if (capitalized === 'About') dynamicTitle = 'Tentang Aplikasi';
+        if (capitalized === 'Ekskul') dynamicTitle = 'Ekstrakurikuler';
+        
+        document.getElementById('pageTitle').textContent = dynamicTitle;
+        document.getElementById('pageSub').textContent = ` · e-Nilai SD`;
+        
+        renderPageContent(pageId);
+        document.getElementById('appSidebar').classList.remove('open');
+      }
+
+      function init() {
+        initTheme();
+        const session = requireAuth();
+        if (!session) return;
+        initHeader(session);
+        Layout.updateSidebarHTML();
+        navigateTo('dashboard');
+        return session;
+      }
+
+      return {
+        init,
+        getSession,
+        requireAuth,
+        logout,
+        toast,
+        openModal,
+        closeModal,
+        toggleTheme,
+        navigateTo
+      };
+    })();
+
+    /* ==========================================
+       LOGIN FORM SUBMISSION HANDLER
+       ========================================== */
+    function handleLoginSubmit(event) {
+      event.preventDefault();
+      
+      const userVal = document.getElementById('username').value.trim();
+      const passVal = document.getElementById('password').value;
+      const errorDiv = document.getElementById('errorMsg');
+      const errorText = document.getElementById('errorText');
+      const submitBtn = document.getElementById('submitBtn');
+      const loginText = document.getElementById('loginText');
+      const loginIcon = document.getElementById('loginIcon');
+
+      submitBtn.disabled = true;
+      loginText.textContent = 'Memverifikasi...';
+      loginIcon.textContent = '⏳';
+      errorDiv.classList.remove('show');
+
+      setTimeout(() => {
+        const db = DB.getDB();
+        const user = db.users.find(u => u.username === userVal);
+
+        if (user && passVal === '123456') {
+          const remember = document.getElementById('rememberMe').checked;
+          const session = {
+            username: user.username,
+            name: user.nama,
+            role: user.role,
+            loginTime: new Date().toISOString(),
+            expires: remember ? Date.now() + 7*24*60*60*1000 : Date.now() + 8*60*60*1000
+          };
+
+          localStorage.setItem('enilai_session', JSON.stringify(session));
+          
+          submitBtn.disabled = false;
+          loginText.textContent = 'Masuk ke Sistem';
+          loginIcon.textContent = '🚀';
+
+          App.init();
+          logKegiatan('Sistem', `User ${user.nama} berhasil masuk ke sistem.`);
+          App.toast('Selamat datang kembali, ' + user.nama, 'success');
+        } else {
+          submitBtn.disabled = false;
+          loginText.textContent = 'Masuk ke Sistem';
+          loginIcon.textContent = '🚀';
+          
+          errorDiv.classList.add('show');
+          errorText.textContent = 'Username tidak terdaftar atau sandi salah! Sandi default: 123456';
+        }
+      }, 800);
+    }
+
+    /* ==========================================
+       KUSTOM OVERLAY KONFIRMASI (Tanpa confirm())
+       ========================================== */
+    function tunjukkanKonfirmasi(title, message, onConfirm) {
+      const content = `<p style="font-size: 14px; line-height: 1.5; color: var(--text-primary);">${message}</p>`;
+      const footer = `
+        <button class="btn btn-secondary" onclick="App.closeModal()">Batal</button>
+        <button class="btn btn-danger" id="confirmActionBtn">Ya, Hapus</button>
+      `;
+      App.openModal(title, content, footer);
+      document.getElementById('confirmActionBtn').onclick = function() {
+        onConfirm();
+        App.closeModal();
+      };
+    }
+
+    /* ==========================================
+       LOGIKA RENDER HALAMAN DINAMIS
+       ========================================== */
+    function renderPageContent(page) {
+      const db = DB.getDB();
+      const container = document.getElementById('pageContent');
+      
+      switch(page) {
+        case 'dashboard':
+          container.innerHTML = `
+            <div class="page-header">
+              <div class="page-title">
+                <h2>Selamat Datang di e-NILAI SD 🚀</h2>
+                <p>Kelola penilaian Rapor Kurikulum Merdeka secara praktis dan mudah.</p>
+              </div>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-icon" style="background:#e0f2fe; color:#0284c7;">👨‍🎓</div>
+                <div class="stat-details">
+                  <h3>Total Siswa</h3>
+                  <div class="value">${db.siswa.length}</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon" style="background:#fef3c7; color:#d97706;">👩‍🏫</div>
+                <div class="stat-details">
+                  <h3>Total Guru</h3>
+                  <div class="value">${db.users.filter(u => u.role !== 'Administrator').length}</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon" style="background:#d1fae5; color:#16a34a;">🏫</div>
+                <div class="stat-details">
+                  <h3>Kelas Aktif</h3>
+                  <div class="value">${db.kelas.length}</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon" style="background:#f3e8ff; color:#7c3aed;">📚</div>
+                <div class="stat-details">
+                  <h3>Mata Pelajaran</h3>
+                  <div class="value">${db.mapel.length}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Sekilas Info Sekolah</h3>
+              </div>
+              <div class="card-body">
+                <table class="table-responsive">
+                  <tr><td><strong>Nama Sekolah:</strong></td><td>${db.pengaturan.namaSekolah}</td></tr>
+                  <tr><td><strong>NPSN:</strong></td><td>${db.pengaturan.npsn}</td></tr>
+                  <tr><td><strong>Tahun Pelajaran / Semester:</strong></td><td>${db.pengaturan.tahunPelajaran} / Semester ${db.pengaturan.semesterAktif}</td></tr>
+                  <tr><td><strong>Alamat:</strong></td><td>${db.pengaturan.alamat}, Kec. ${db.pengaturan.kecamatan}, Kab. ${db.pengaturan.kabupaten}</td></tr>
+                </table>
+              </div>
+            </div>
+          `;
+          break;
+
+        case 'siswa':
+          container.innerHTML = `
+            <div class="page-header">
+              <div class="page-title">
+                <h2>Kelola Data Siswa</h2>
+                <p>Tambah, edit, atau hapus data siswa.</p>
+              </div>
+              <button class="btn btn-primary" onclick="tambahSiswaModal()">➕ Tambah Siswa</button>
+            </div>
+            
+            <div class="card">
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>NIS</th>
+                        <th>NISN</th>
+                        <th>Nama Lengkap</th>
+                        <th>L/P</th>
+                        <th>Kelas</th>
+                        <th>Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="siswaTableBody">
+                      ${db.siswa.map(s => {
+                        const kl = db.kelas.find(k => k.id === s.kelas)?.nama || '-';
+                        return `
+                          <tr>
+                            <td>${s.nis}</td>
+                            <td>${s.nisn}</td>
+                            <td><strong>${s.nama}</strong></td>
+                            <td><span class="badge ${s.jk === 'L' ? 'badge-info' : 'badge-warning'}">${s.jk}</span></td>
+                            <td>${kl}</td>
+                            <td>
+                              <div class="table-actions">
+                                <button class="btn btn-secondary btn-action-sm" onclick="editSiswaModal('${s.id}')">✏️ Edit</button>
+                                <button class="btn btn-danger btn-action-sm" onclick="hapusSiswa('${s.id}')">🗑️ Hapus</button>
+                              </div>
+                            </td>
+                          </tr>
+                        `;
+                      }).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+
+        case 'guru':
+          container.innerHTML = `
+            <div class="page-header">
+              <div class="page-title">
+                <h2>Daftar Tenaga Pendidik / Guru</h2>
+                <p>Tambah, edit, dan hapus data guru penanggung jawab kelas serta mata pelajaran.</p>
+              </div>
+              <button class="btn btn-primary" onclick="tambahGuruModal()">➕ Tambah Guru</button>
+            </div>
+            <div class="card">
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Nama Guru</th>
+                        <th>NIP</th>
+                        <th>L/P</th>
+                        <th>No. WhatsApp</th>
+                        <th>Peran / Jabatan</th>
+                        <th>Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${db.users.map(u => `
+                        <tr>
+                          <td><strong>${u.nama}</strong></td>
+                          <td>${u.nip}</td>
+                          <td><span class="badge ${u.jk === 'L' ? 'badge-info' : 'badge-warning'}">${u.jk || '-'}</span></td>
+                          <td>${u.noHp || '-'}</td>
+                          <td><span class="badge badge-success">${u.role}</span></td>
+                          <td>
+                            <div class="table-actions">
+                              <button class="btn btn-secondary btn-action-sm" onclick="editGuruModal('${u.id}')">✏️ Edit</button>
+                              ${u.id !== 'U001' ? `<button class="btn btn-danger btn-action-sm" onclick="hapusGuru('${u.id}')">🗑️ Hapus</button>` : ''}
+                            </div>
+                          </td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+
+        case 'kelas':
+          container.innerHTML = `
+            <div class="page-header">
+              <div class="page-title">
+                <h2>Data Kelas (1 - 6)</h2>
+                <p>Informasi rombongan belajar dan Wali Kelas.</p>
+              </div>
+              <button class="btn btn-primary" onclick="tambahKelasModal()">➕ Tambah Kelas</button>
+            </div>
+            <div class="card">
+              <div class="card-body">
+                <table class="table-responsive">
+                  <thead>
+                    <tr>
+                      <th>Kode Kelas</th>
+                      <th>Nama Kelas</th>
+                      <th>Wali Kelas</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${db.kelas.map(k => {
+                      const wali = db.users.find(u => u.id === k.waliKelas)?.nama || '-';
+                      return `
+                        <tr>
+                          <td>${k.id}</td>
+                          <td><strong>${k.nama}</strong></td>
+                          <td>${wali}</td>
+                          <td>
+                            <div class="table-actions">
+                              <button class="btn btn-secondary btn-action-sm" onclick="editKelasModal('${k.id}')">✏️ Edit</button>
+                              <button class="btn btn-danger btn-action-sm" onclick="hapusKelas('${k.id}')">🗑️ Hapus</button>
+                            </div>
+                          </td>
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+          break;
+
+        case 'mapel':
+          container.innerHTML = `
+            <div class="page-header">
+              <div class="page-title">
+                <h2>Mata Pelajaran</h2>
+                <p>Tambah, edit, atau hapus daftar mata pelajaran Kurikulum Merdeka.</p>
+              </div>
+              <button class="btn btn-primary" onclick="tambahMapelModal()">➕ Tambah Mapel</button>
+            </div>
+            <div class="card">
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Kode Mapel</th>
+                        <th>Mata Pelajaran</th>
+                        <th>Singkatan</th>
+                        <th>Kelompok</th>
+                        <th>KKTP/KKM Khusus</th>
+                        <th>Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${db.mapel.map(m => `
+                        <tr>
+                          <td>${m.id}</td>
+                          <td><strong>${m.nama}</strong></td>
+                          <td><span class="badge badge-info">${m.singkatan}</span></td>
+                          <td><span class="badge badge-success">Kelompok ${m.kelompok || 'A'}</span></td>
+                          <td><strong>${m.kkm ? m.kkm : '<span style="font-weight: normal; color: var(--text-muted);">Default Sekolah (' + db.pengaturan.kkm + ')</span>'}</strong></td>
+                          <td>
+                            <div class="table-actions">
+                              <button class="btn btn-secondary btn-action-sm" onclick="editMapelModal('${m.id}')">✏️ Edit</button>
+                              <button class="btn btn-danger btn-action-sm" onclick="hapusMapel('${m.id}')">🗑️ Hapus</button>
+                            </div>
+                          </td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+
+        case 'nilai':
+          container.innerHTML = `
+            <div class="page-header">
+              <div class="page-title">
+                <h2>Input Nilai Siswa</h2>
+                <p>Masukkan Penilaian Formatif TP, Sumatif Lingkup Materi, dan Sumatif Akhir Semester.</p>
+              </div>
+            </div>
+
+            <div class="card" style="margin-bottom:15px;">
+              <div class="card-body">
+                <div class="form-row">
+                  <div>
+                    <label class="form-label">Pilih Kelas</label>
+                    <select id="filterKelas" onchange="loadFormInputNilai()">
+                      <option value="">-- Pilih Kelas --</option>
+                      ${db.kelas.map(k => `<option value="${k.id}">${k.nama}</option>`).join('')}
+                    </select>
+                  </div>
+                  <div>
+                    <label class="form-label">Mata Pelajaran</label>
+                    <select id="filterMapel" onchange="loadFormInputNilai()">
+                      <option value="">-- Pilih Mapel --</option>
+                      ${db.mapel.map(m => `<option value="${m.id}">${m.nama}</option>`).join('')}
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="nilaiInputSection">
+              <div class="card">
+                <div class="card-body" style="text-align:center; color:var(--text-muted);">
+                  Silakan pilih Kelas dan Mata Pelajaran terlebih dahulu untuk menginput nilai.
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+
+        case 'absensi':
+          container.innerHTML = `
+            <div class="page-header">
+              <div class="page-title">
+                <h2>Input Absensi Siswa</h2>
+                <p>Sakit, Izin, dan Tanpa Keterangan (Alfa).</p>
+              </div>
+            </div>
+
+            <div class="card" style="margin-bottom:15px;">
+              <div class="card-body">
+                <div class="form-row">
+                  <div>
+                    <label class="form-label">Pilih Kelas</label>
+                    <select id="absenKelas" onchange="loadAbsensiTable()">
+                      <option value="">-- Pilih Kelas --</option>
+                      ${db.kelas.map(k => `<option value="${k.id}">${k.nama}</option>`).join('')}
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="absensiInputSection"></div>
+          `;
+          break;
+
+        case 'ekskul':
+          container.innerHTML = `
+            <div class="page-header">
+              <div class="page-title">
+                <h2>Pengelolaan Nilai Ekstrakurikuler</h2>
+                <p>Catat dan kelola keikutsertaan kegiatan ekstrakurikuler siswa.</p>
+              </div>
+              <button class="btn btn-primary" onclick="tambahEkskulModal()">➕ Tambah Nilai Ekskul</button>
+            </div>
+
+            <div class="card" style="margin-bottom:15px;">
+              <div class="card-body">
+                <div>
+                  <label class="form-label">Saring Berdasarkan Kelas</label>
+                  <select id="ekskulFilterKelas" onchange="renderEkskulList()">
+                    <option value="">-- Semua Kelas --</option>
+                    ${db.kelas.map(k => `<option value="${k.id}">${k.nama}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Siswa</th>
+                        <th>Kelas</th>
+                        <th>Nama Ekskul</th>
+                        <th>Predikat</th>
+                        <th>Capaian / Keterangan</th>
+                        <th>Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="ekskulTableBody">
+                      <!-- Diisi via renderEkskulList -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          `;
+          renderEkskulList();
+          break;
+
+        case 'rapor':
+          container.innerHTML = `
+            <div class="page-header">
+              <div class="page-title">
+                <h2>Rapor Digital Kurikulum Merdeka</h2>
+                <p>Pratinjau hasil evaluasi dan cetak ke format standar A4 secara langsung.</p>
+              </div>
+            </div>
+
+            <div class="card no-print" style="margin-bottom:20px;">
+              <div class="card-body">
+                <div class="form-row">
+                  <div>
+                    <label class="form-label">Pilih Siswa</label>
+                    <select id="raporSiswa" onchange="generateRaporPreview()">
+                      <option value="">-- Pilih Siswa --</option>
+                      ${db.siswa.map(s => `<option value="${s.id}">${s.nama} (${db.kelas.find(k => k.id === s.kelas)?.nama || 'Kelas Lain'})</option>`).join('')}
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="raporPreviewContainer"></div>
+          `;
+          break;
+
+        case 'pengaturan':
+          container.innerHTML = `
+            <div class="page-header">
+              <div class="page-title">
+                <h2>Pengaturan Aplikasi & Sekolah</h2>
+                <p>Kelola KKM, Semester Aktif, Identitas Sekolah, serta Tanda Tangan Digital.</p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-body">
+                <form onsubmit="simpanPengaturan(event)">
+                  <div class="form-row">
+                    <div>
+                      <label class="form-label">Nama Sekolah</label>
+                      <input type="text" id="pNamaSekolah" class="form-control" value="${db.pengaturan.namaSekolah}">
+                    </div>
+                    <div>
+                      <label class="form-label">NPSN</label>
+                      <input type="text" id="pNpsn" class="form-control" value="${db.pengaturan.npsn}">
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div>
+                      <label class="form-label">Tahun Pelajaran</label>
+                      <input type="text" id="pTp" class="form-control" value="${db.pengaturan.tahunPelajaran}">
+                    </div>
+                    <div>
+                      <label class="form-label">Semester Aktif</label>
+                      <select id="pSemester">
+                        <option value="1" ${db.pengaturan.semesterAktif === '1' ? 'selected' : ''}>Semester 1 (Ganjil)</option>
+                        <option value="2" ${db.pengaturan.semesterAktif === '2' ? 'selected' : ''}>Semester 2 (Genap)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div>
+                      <label class="form-label">Kriteria Ketuntasan Minimal (KKM Sekolah)</label>
+                      <input type="number" id="pKkm" class="form-control" value="${db.pengaturan.kkm}">
+                    </div>
+                    <div>
+                      <label class="form-label">Tanggal Penandatanganan Rapor</label>
+                      <input type="date" id="pTanggalRapor" class="form-control" value="${db.pengaturan.tanggalRapor || '2026-06-20'}">
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary" style="margin-top:10px;">💾 Simpan Perubahan</button>
+                </form>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Unggah Logo Sekolah &amp; Tanda Tangan</h3>
+              </div>
+              <div class="card-body">
+                <div class="form-row">
+                  <div>
+                    <label class="form-label">Logo Instansi / Sekolah</label>
+                    <input type="file" class="form-control" accept="image/*" onchange="prosesUnggahMedia('logo', this)">
+                    <div id="previewLogo" class="mt-2" style="margin-top: 8px;"></div>
+                  </div>
+                  <div>
+                    <label class="form-label">Tanda Tangan Wali Kelas</label>
+                    <input type="file" class="form-control" accept="image/*" onchange="prosesUnggahMedia('ttdWali', this)">
+                    <div id="previewTtdWali" class="mt-2" style="margin-top: 8px;"></div>
+                  </div>
+                  <div>
+                    <label class="form-label">Tanda Tangan Kepala Sekolah</label>
+                    <input type="file" class="form-control" accept="image/*" onchange="prosesUnggahMedia('ttdKepsek', this)">
+                    <div id="previewTtdKepsek" class="mt-2" style="margin-top: 8px;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+          renderMediaPreviews();
+          break;
+
+        case 'riwayat':
+          container.innerHTML = `
+            <div class="page-header">
+              <div class="page-title">
+                <h2>Riwayat Aktivitas Sistem</h2>
+                <p>Log audit aksi pengguna sistem e-Nilai.</p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-body">
+                <table class="table-responsive">
+                  <thead>
+                    <tr>
+                      <th>Waktu</th>
+                      <th>Kategori</th>
+                      <th>User</th>
+                      <th>Deskripsi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${db.kegiatanActivity.map(a => `
+                      <tr>
+                        <td>${new Date(a.timestamp).toLocaleString('id-ID')}</td>
+                        <td><span class="badge ${a.type === 'LOGIN' ? 'badge-success' : 'badge-info'}">${a.category}</span></td>
+                        <td><strong>${a.user}</strong></td>
+                        <td>${a.desc}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+          break;
+
+        case 'about':
+          container.innerHTML = `
+            <div class="page-header">
+              <div class="page-title">
+                <h2>Tentang Aplikasi</h2>
+                <p>Informasi sistem dan pengembangan aplikasi e-Nilai.</p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-body" style="line-height: 1.6;">
+                <h3 style="margin-bottom: 12px; color: var(--primary);">e-Nilai v1.0</h3>
+                <p style="margin-bottom: 16px;">Aplikasi ini dirancang untuk memudahkan guru sekolah dasar dalam mengelola administrasi nilai dan pencetakan Rapor Kurikulum Merdeka secara praktis, efisien, dan modern.</p>
+                
+                <div style="background-color: var(--surface2); padding: 16px; border-radius: var(--radius-sm); border: 1px solid var(--border); margin-bottom: 20px;">
+                  <p style="margin-bottom: 8px;"><strong>Pengembang & Kontributor:</strong></p>
+                  <p>Aplikasi dikembangkan oleh <strong>Anggi@eduktreativa</strong> menggunakan tool AI (Gemini, openAI, Claude).</p>
+                </div>
+                
+                <p style="font-size: 13px; color: var(--text-secondary);">Copyright &copy; 2026 Eduktreativa. Hak Cipta Dilindungi.</p>
+              </div>
+            </div>
+          `;
+          break;
+      }
+    }
+
+    /* ==========================================
+       LOGIKA UNGGAH MEDIA (LOGO & TANDA TANGAN)
+       ========================================== */
+    function prosesUnggahMedia(tipe, input) {
+      if (!input.files || !input.files[0]) return;
+      
+      const file = input.files[0];
+      const reader = new FileReader();
+      
+      reader.onload = function(e) {
+        const base64Data = e.target.result;
+        const db = DB.getDB();
+        db.pengaturan[tipe] = base64Data;
+        DB.saveDB(db);
+        
+        App.toast(`Berhasil mengunggah ${tipe === 'logo' ? 'Logo' : 'Tanda Tangan'}!`, 'success');
+        logKegiatan('Sistem', `Mengunggah media untuk: ${tipe}`);
+        renderMediaPreviews();
+      };
+      
+      reader.readAsDataURL(file);
+    }
+
+    function hapusMedia(tipe) {
+      const db = DB.getDB();
+      db.pengaturan[tipe] = '';
+      DB.saveDB(db);
+      
+      App.toast(`Berhasil menghapus media ${tipe}!`, 'info');
+      logKegiatan('Sistem', `Menghapus media: ${tipe}`);
+      renderMediaPreviews();
+    }
+
+    function renderMediaPreviews() {
+      const db = DB.getDB();
+      const p = db.pengaturan;
+      
+      const elLogo = document.getElementById('previewLogo');
+      if (elLogo) {
+        elLogo.innerHTML = p.logo 
+          ? `<div style="position:relative; display:inline-block;"><img src="${p.logo}" style="max-height:80px; border:1px solid var(--border); padding:4px; border-radius:4px;"><button type="button" class="btn btn-danger btn-action-sm" style="position:absolute; top:-5px; right:-5px; padding:2px 6px;" onclick="hapusMedia('logo')">✕</button></div>`
+          : '<span style="font-size:12px; color:var(--text-muted);">Belum ada logo diunggah.</span>';
+      }
+
+      const elWali = document.getElementById('previewTtdWali');
+      if (elWali) {
+        elWali.innerHTML = p.ttdWali 
+          ? `<div style="position:relative; display:inline-block;"><img src="${p.ttdWali}" style="max-height:80px; border:1px solid var(--border); padding:4px; border-radius:4px;"><button type="button" class="btn btn-danger btn-action-sm" style="position:absolute; top:-5px; right:-5px; padding:2px 6px;" onclick="hapusMedia('ttdWali')">✕</button></div>`
+          : '<span style="font-size:12px; color:var(--text-muted);">Belum ada tanda tangan.</span>';
+      }
+
+      const elKepsek = document.getElementById('previewTtdKepsek');
+      if (elKepsek) {
+        elKepsek.innerHTML = p.ttdKepsek 
+          ? `<div style="position:relative; display:inline-block;"><img src="${p.ttdKepsek}" style="max-height:80px; border:1px solid var(--border); padding:4px; border-radius:4px;"><button type="button" class="btn btn-danger btn-action-sm" style="position:absolute; top:-5px; right:-5px; padding:2px 6px;" onclick="hapusMedia('ttdKepsek')">✕</button></div>`
+          : '<span style="font-size:12px; color:var(--text-muted);">Belum ada tanda tangan.</span>';
+      }
+    }
+
+    /* ==========================================
+       LOGIKA CRUD - EKSTRAKURIKULER
+       ========================================== */
+    function renderEkskulList() {
+      const db = DB.getDB();
+      const filterKelas = document.getElementById('ekskulFilterKelas')?.value || '';
+      const tbody = document.getElementById('ekskulTableBody');
+      if (!tbody) return;
+
+      let listEkskul = db.ekskul || [];
+      
+      if (filterKelas) {
+        listEkskul = listEkskul.filter(e => {
+          const s = db.siswa.find(item => item.id === e.siswaId);
+          return s && s.kelas === filterKelas;
+        });
+      }
+
+      if (listEkskul.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">Tidak ada data nilai ekstrakurikuler.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = listEkskul.map(e => {
+        const siswaObj = db.siswa.find(s => s.id === e.siswaId);
+        const kelasObj = db.kelas.find(k => k.id === siswaObj?.kelas);
+        return `
+          <tr>
+            <td><strong>${siswaObj ? siswaObj.nama : 'Tidak Diketahui'}</strong></td>
+            <td>${kelasObj ? kelasObj.nama : '-'}</td>
+            <td><strong>${e.kegiatan}</strong></td>
+            <td><span class="badge badge-success">${e.nilai}</span></td>
+            <td>${e.keterangan}</td>
+            <td>
+              <div class="table-actions">
+                <button class="btn btn-secondary btn-action-sm" onclick="editEkskulModal('${e.id}')">✏️ Edit</button>
+                <button class="btn btn-danger btn-action-sm" onclick="hapusEkskul('${e.id}')">🗑️ Hapus</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function tambahEkskulModal() {
+      const db = DB.getDB();
+      const content = `
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Siswa</label>
+          <select id="newEkskulSiswa">
+            ${db.siswa.map(s => `<option value="${s.id}">${s.nama} (${db.kelas.find(k => k.id === s.kelas)?.nama})</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Nama Kegiatan Ekstrakurikuler</label>
+          <input type="text" id="newEkskulNama" class="form-control" placeholder="Misal: Pramuka, UKS, Drumband">
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Predikat Nilai</label>
+          <select id="newEkskulNilai">
+            <option value="A">A - Sangat Baik</option>
+            <option value="B">B - Baik</option>
+            <option value="C">C - Cukup</option>
+            <option value="D">D - Kurang</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Deskripsi Capaian / Keterangan</label>
+          <textarea id="newEkskulKet" class="form-control" rows="3" placeholder="Tuliskan capaian siswa selama kegiatan..."></textarea>
+        </div>
+      `;
+      const footer = `
+        <button class="btn btn-secondary" onclick="App.closeModal()">Batal</button>
+        <button class="btn btn-primary" onclick="prosesSimpanEkskul()">Simpan</button>
+      `;
+      App.openModal('Tambah Nilai Ekstrakurikuler', content, footer);
+    }
+
+    function prosesSimpanEkskul() {
+      const siswaId = document.getElementById('newEkskulSiswa').value;
+      const kegiatan = document.getElementById('newEkskulNama').value.trim();
+      const nilai = document.getElementById('newEkskulNilai').value;
+      const keterangan = document.getElementById('newEkskulKet').value.trim();
+
+      if (!kegiatan || !keterangan) {
+        App.toast('Mohon lengkapi seluruh kolom ekstrakurikuler!', 'danger');
+        return;
+      }
+
+      const db = DB.getDB();
+      if (!db.ekskul) db.ekskul = [];
+      const newId = 'E' + String(db.ekskul.length + 1).padStart(3, '0');
+
+      db.ekskul.push({ id: newId, siswaId, kegiatan, nilai, keterangan });
+      DB.saveDB(db);
+
+      logKegiatan('Ekskul', `Menambahkan nilai ekskul ${kegiatan} untuk siswa ${db.siswa.find(s => s.id === siswaId)?.nama}.`);
+      App.closeModal();
+      App.toast('Nilai ekskul berhasil disimpan!', 'success');
+      renderEkskulList();
+    }
+
+    function editEkskulModal(id) {
+      const db = DB.getDB();
+      const e = db.ekskul.find(item => item.id === id);
+      if (!e) return;
+
+      const content = `
+        <input type="hidden" id="editEkskulId" value="${e.id}">
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Siswa</label>
+          <select id="editEkskulSiswa">
+            ${db.siswa.map(s => `<option value="${s.id}" ${s.id === e.siswaId ? 'selected' : ''}>${s.nama} (${db.kelas.find(k => k.id === s.kelas)?.nama})</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Nama Kegiatan Ekstrakurikuler</label>
+          <input type="text" id="editEkskulNama" class="form-control" value="${e.kegiatan}">
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Predikat Nilai</label>
+          <select id="editEkskulNilai">
+            <option value="A" ${e.nilai === 'A' ? 'selected' : ''}>A - Sangat Baik</option>
+            <option value="B" ${e.nilai === 'B' ? 'selected' : ''}>B - Baik</option>
+            <option value="C" ${e.nilai === 'C' ? 'selected' : ''}>C - Cukup</option>
+            <option value="D" ${e.nilai === 'D' ? 'selected' : ''}>D - Kurang</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Deskripsi Capaian / Keterangan</label>
+          <textarea id="editEkskulKet" class="form-control" rows="3">${e.keterangan}</textarea>
+        </div>
+      `;
+      const footer = `
+        <button class="btn btn-secondary" onclick="App.closeModal()">Batal</button>
+        <button class="btn btn-primary" onclick="prosesUpdateEkskul()">Simpan Perubahan</button>
+      `;
+      App.openModal('Edit Nilai Ekstrakurikuler', content, footer);
+    }
+
+    function prosesUpdateEkskul() {
+      const id = document.getElementById('editEkskulId').value;
+      const siswaId = document.getElementById('editEkskulSiswa').value;
+      const kegiatan = document.getElementById('editEkskulNama').value.trim();
+      const nilai = document.getElementById('editEkskulNilai').value;
+      const keterangan = document.getElementById('editEkskulKet').value.trim();
+
+      if (!kegiatan || !keterangan) {
+        App.toast('Mohon lengkapi seluruh kolom!', 'danger');
+        return;
+      }
+
+      const db = DB.getDB();
+      const idx = db.ekskul.findIndex(item => item.id === id);
+      if (idx > -1) {
+        db.ekskul[idx] = { id, siswaId, kegiatan, nilai, keterangan };
+        DB.saveDB(db);
+        logKegiatan('Ekskul', `Memperbarui nilai ekskul ${kegiatan} untuk siswa ${db.siswa.find(s => s.id === siswaId)?.nama}.`);
+        App.toast('Nilai ekskul diperbarui!', 'success');
+      }
+      App.closeModal();
+      renderEkskulList();
+    }
+
+    function hapusEkskul(id) {
+      tunjukkanKonfirmasi('Hapus Nilai Ekstrakurikuler', 'Apakah Anda yakin ingin menghapus data nilai ekskul ini?', function() {
+        const db = DB.getDB();
+        const e = db.ekskul.find(item => item.id === id);
+        db.ekskul = db.ekskul.filter(item => item.id !== id);
+        DB.saveDB(db);
+        logKegiatan('Ekskul', `Menghapus nilai ekskul ${e ? e.kegiatan : id}.`);
+        App.toast('Nilai ekskul berhasil dihapus.', 'info');
+        renderEkskulList();
+      });
+    }
+
+    /* ==========================================
+       LOGIKA CRUD - SISWA
+       ========================================== */
+    function tambahSiswaModal() {
+      const db = DB.getDB();
+      const content = `
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">NIS</label>
+          <input type="text" id="newNis" class="form-control" placeholder="Contoh: 252601007">
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">NISN</label>
+          <input type="text" id="newNisn" class="form-control" placeholder="Contoh: 0151234509">
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Nama Lengkap</label>
+          <input type="text" id="newNama" class="form-control" placeholder="Nama Lengkap Siswa">
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Jenis Kelamin</label>
+          <select id="newJk">
+            <option value="L">Laki-Laki (L)</option>
+            <option value="P">Perempuan (P)</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Pilih Kelas</label>
+          <select id="newKelas">
+            ${db.kelas.map(k => `<option value="${k.id}">${k.nama}</option>`).join('')}
+          </select>
+        </div>
+      `;
+      const footer = `
+        <button class="btn btn-secondary" onclick="App.closeModal()">Batal</button>
+        <button class="btn btn-primary" onclick="prosesSimpanSiswa()">Simpan</button>
+      `;
+      App.openModal('Tambah Siswa Baru', content, footer);
+    }
+
+    function prosesSimpanSiswa() {
+      const nis = document.getElementById('newNis').value;
+      const nisn = document.getElementById('newNisn').value;
+      const nama = document.getElementById('newNama').value;
+      const jk = document.getElementById('newJk').value;
+      const kelas = document.getElementById('newKelas').value;
+
+      if (!nis || !nisn || !nama) {
+        App.toast('Mohon lengkapi seluruh formulir!', 'danger');
+        return;
+      }
+
+      const db = DB.getDB();
+      const newId = 'S' + String(db.siswa.length + 1).padStart(3, '0');
+      
+      db.siswa.push({ id: newId, nis, nisn, nama, jk, kelas });
+      DB.saveDB(db);
+
+      logKegiatan('Siswa', `Menambahkan siswa baru: ${nama} (${nis}) ke ${db.kelas.find(k => k.id === kelas)?.nama || kelas}.`);
+      App.closeModal();
+      App.toast('Siswa berhasil ditambahkan!', 'success');
+      renderPageContent('siswa');
+    }
+
+    function editSiswaModal(id) {
+      const db = DB.getDB();
+      const s = db.siswa.find(item => item.id === id);
+      if (!s) return;
+
+      const content = `
+        <input type="hidden" id="editSiswaId" value="${s.id}">
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">NIS</label>
+          <input type="text" id="editNis" class="form-control" value="${s.nis}">
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">NISN</label>
+          <input type="text" id="editNisn" class="form-control" value="${s.nisn}">
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Nama Lengkap</label>
+          <input type="text" id="editNama" class="form-control" value="${s.nama}">
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Jenis Kelamin</label>
+          <select id="editJk">
+            <option value="L" ${s.jk === 'L' ? 'selected' : ''}>Laki-Laki (L)</option>
+            <option value="P" ${s.jk === 'P' ? 'selected' : ''}>Perempuan (P)</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Pilih Kelas</label>
+          <select id="editKelas">
+            ${db.kelas.map(k => `<option value="${k.id}" ${s.kelas === k.id ? 'selected' : ''}>${k.nama}</option>`).join('')}
+          </select>
+        </div>
+      `;
+      const footer = `
+        <button class="btn btn-secondary" onclick="App.closeModal()">Batal</button>
+        <button class="btn btn-primary" onclick="prosesUpdateSiswa()">Simpan Perubahan</button>
+      `;
+      App.openModal('Edit Informasi Siswa', content, footer);
+    }
+
+    function prosesUpdateSiswa() {
+      const id = document.getElementById('editSiswaId').value;
+      const nis = document.getElementById('editNis').value;
+      const nisn = document.getElementById('editNisn').value;
+      const nama = document.getElementById('editNama').value;
+      const jk = document.getElementById('editJk').value;
+      const kelas = document.getElementById('editKelas').value;
+
+      if (!nis || !nisn || !nama) {
+        App.toast('Mohon lengkapi seluruh formulir!', 'danger');
+        return;
+      }
+
+      const db = DB.getDB();
+      const idx = db.siswa.findIndex(s => s.id === id);
+      if (idx > -1) {
+        db.siswa[idx] = { id, nis, nisn, nama, jk, kelas };
+        DB.saveDB(db);
+        logKegiatan('Siswa', `Memperbarui data siswa: ${nama} (${nis}).`);
+        App.toast('Data siswa diperbarui!', 'success');
+      }
+      App.closeModal();
+      renderPageContent('siswa');
+    }
+
+    function hapusSiswa(id) {
+      tunjukkanKonfirmasi('Konfirmasi Hapus Siswa', 'Apakah Anda yakin ingin menghapus data siswa ini?', function() {
+        const db = DB.getDB();
+        const s = db.siswa.find(item => item.id === id);
+        db.siswa = db.siswa.filter(s => s.id !== id);
+        DB.saveDB(db);
+        logKegiatan('Siswa', `Menghapus siswa: ${s ? s.nama : id}.`);
+        App.toast('Siswa berhasil dihapus.', 'info');
+        renderPageContent('siswa');
+      });
+    }
+
+    /* ==========================================
+       LOGIKA CRUD - GURU (TAMBAH/EDIT)
+       ========================================== */
+    function tambahGuruModal() {
+      const content = `
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Username (Untuk Akun Login)</label>
+          <input type="text" id="newGuruUsername" class="form-control" placeholder="Contoh: guru_baru">
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Nama Lengkap & Gelar</label>
+          <input type="text" id="newGuruNama" class="form-control" placeholder="Nama Lengkap & Gelar">
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">NIP</label>
+          <input type="text" id="newGuruNip" class="form-control" placeholder="Masukkan NIP atau '-' jika non-PNS">
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Jenis Kelamin</label>
+          <select id="newGuruJk">
+            <option value="L">Laki-Laki (L)</option>
+            <option value="P">Perempuan (P)</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">No. Telepon / WhatsApp</label>
+          <input type="text" id="newGuruNoHp" class="form-control" placeholder="Contoh: 0812XXXXXXXX">
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Peran / Jabatan</label>
+          <select id="newGuruRole">
+            <option value="Guru Kelas">Guru Kelas</option>
+            <option value="Guru Mapel">Guru Mapel</option>
+            <option value="Kepala Sekolah">Kepala Sekolah</option>
+          </select>
+        </div>
+      `;
+      const footer = `
+        <button class="btn btn-secondary" onclick="App.closeModal()">Batal</button>
+        <button class="btn btn-primary" onclick="prosesSimpanGuru()">Simpan</button>
+      `;
+      App.openModal('Tambah Guru Baru', content, footer);
+    }
+
+    function prosesSimpanGuru() {
+      const username = document.getElementById('newGuruUsername').value.trim();
+      const nama = document.getElementById('newGuruNama').value.trim();
+      const nip = document.getElementById('newGuruNip').value.trim();
+      const jk = document.getElementById('newGuruJk').value;
+      const noHp = document.getElementById('newGuruNoHp').value.trim();
+      const role = document.getElementById('newGuruRole').value;
+
+      if (!username || !nama) {
+        App.toast('Nama dan Username guru harus diisi!', 'danger');
+        return;
+      }
+
+      const db = DB.getDB();
+      const newId = 'U' + String(db.users.length + 1).padStart(3, '0');
+
+      db.users.push({ id: newId, username, role, nama, nip, jk, noHp });
+      DB.saveDB(db);
+
+      logKegiatan('Guru', `Menambahkan Guru baru: ${nama} (${role}).`);
+      App.closeModal();
+      App.toast('Guru baru berhasil didaftarkan!', 'success');
+      renderPageContent('guru');
+    }
+
+    function editGuruModal(id) {
+      const db = DB.getDB();
+      const g = db.users.find(u => u.id === id);
+      if (!g) return;
+
+      const content = `
+        <input type="hidden" id="editGuruId" value="${g.id}">
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Username</label>
+          <input type="text" id="editGuruUsername" class="form-control" value="${g.username}">
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Nama Lengkap & Gelar</label>
+          <input type="text" id="editGuruNama" class="form-control" value="${g.nama}">
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">NIP</label>
+          <input type="text" id="editGuruNip" class="form-control" value="${g.nip}">
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Jenis Kelamin</label>
+          <select id="editGuruJk">
+            <option value="L" ${g.jk === 'L' ? 'selected' : ''}>Laki-Laki (L)</option>
+            <option value="P" ${g.jk === 'P' ? 'selected' : ''}>Perempuan (P)</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">No. Telepon / WhatsApp</label>
+          <input type="text" id="editGuruNoHp" class="form-control" value="${g.noHp || ''}">
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Peran / Jabatan</label>
+          <select id="editGuruRole">
+            <option value="Guru Kelas" ${g.role === 'Guru Kelas' ? 'selected' : ''}>Guru Kelas</option>
+            <option value="Guru Mapel" ${g.role === 'Guru Mapel' ? 'selected' : ''}>Guru Mapel</option>
+            <option value="Kepala Sekolah" ${g.role === 'Kepala Sekolah' ? 'selected' : ''}>Kepala Sekolah</option>
+            <option value="Administrator" ${g.role === 'Administrator' ? 'selected' : ''}>Administrator</option>
+          </select>
+        </div>
+      `;
+      const footer = `
+        <button class="btn btn-secondary" onclick="App.closeModal()">Batal</button>
+        <button class="btn btn-primary" onclick="prosesUpdateGuru()">Simpan Perubahan</button>
+      `;
+      App.openModal('Edit Informasi Guru', content, footer);
+    }
+
+    function prosesUpdateGuru() {
+      const id = document.getElementById('editGuruId').value;
+      const username = document.getElementById('editGuruUsername').value.trim();
+      const nama = document.getElementById('editGuruNama').value.trim();
+      const nip = document.getElementById('editGuruNip').value.trim();
+      const jk = document.getElementById('editGuruJk').value;
+      const noHp = document.getElementById('editGuruNoHp').value.trim();
+      const role = document.getElementById('editGuruRole').value;
+
+      if (!username || !nama) {
+        App.toast('Lengkapi seluruh formulir guru!', 'danger');
+        return;
+      }
+
+      const db = DB.getDB();
+      const idx = db.users.findIndex(u => u.id === id);
+      if (idx > -1) {
+        db.users[idx] = { id, username, role, nama, nip, jk, noHp };
+        DB.saveDB(db);
+        logKegiatan('Guru', `Memperbarui data Guru: ${nama}.`);
+        App.toast('Data guru diperbarui!', 'success');
+      }
+      App.closeModal();
+      renderPageContent('guru');
+    }
+
+    function hapusGuru(id) {
+      tunjukkanKonfirmasi('Konfirmasi Hapus Guru', 'Apakah Anda yakin ingin menghapus data guru ini dari sistem?', function() {
+        const db = DB.getDB();
+        const g = db.users.find(u => u.id === id);
+        db.users = db.users.filter(u => u.id !== id);
+        DB.saveDB(db);
+        logKegiatan('Guru', `Menghapus Guru: ${g ? g.nama : id} dari sistem.`);
+        App.toast('Guru berhasil dihapus.', 'info');
+        renderPageContent('guru');
+      });
+    }
+
+    /* ==========================================
+       LOGIKA CRUD - KELAS
+       ========================================== */
+    function tambahKelasModal() {
+      const db = DB.getDB();
+      const content = `
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Nama Kelas (Misal: Kelas 1, Kelas 2, Kelas 3-B)</label>
+          <input type="text" id="newKelasNama" class="form-control" placeholder="Nama Rombel">
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Pilih Wali Kelas</label>
+          <select id="newKelasWali">
+            ${db.users.filter(u => u.role !== 'Administrator').map(u => `<option value="${u.id}">${u.nama}</option>`).join('')}
+          </select>
+        </div>
+      `;
+      const footer = `
+        <button class="btn btn-secondary" onclick="App.closeModal()">Batal</button>
+        <button class="btn btn-primary" onclick="prosesSimpanKelas()">Simpan</button>
+      `;
+      App.openModal('Tambah Rombel Kelas Baru', content, footer);
+    }
+
+    function prosesSimpanKelas() {
+      const nama = document.getElementById('newKelasNama').value.trim();
+      const waliKelas = document.getElementById('newKelasWali').value;
+
+      if (!nama) {
+        App.toast('Nama Rombel tidak boleh kosong!', 'danger');
+        return;
+      }
+
+      const db = DB.getDB();
+      const newId = 'K' + String(db.kelas.length + 1).padStart(3, '0');
+
+      db.kelas.push({ id: newId, nama, waliKelas });
+      DB.saveDB(db);
+
+      logKegiatan('Kelas', `Menambahkan Rombel Kelas baru: ${nama} dengan Wali Kelas: ${db.users.find(u => u.id === waliKelas)?.nama || waliKelas}.`);
+      App.closeModal();
+      App.toast('Rombel kelas baru berhasil disimpan!', 'success');
+      renderPageContent('kelas');
+    }
+
+    function editKelasModal(id) {
+      const db = DB.getDB();
+      const k = db.kelas.find(item => item.id === id);
+      if (!k) return;
+
+      const content = `
+        <input type="hidden" id="editKelasId" value="${k.id}">
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Nama Kelas</label>
+          <input type="text" id="editKelasNama" class="form-control" value="${k.nama}">
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Ganti Wali Kelas</label>
+          <select id="editKelasWali">
+            ${db.users.filter(u => u.role !== 'Administrator').map(u => `<option value="${u.id}" ${k.waliKelas === u.id ? 'selected' : ''}>${u.nama}</option>`).join('')}
+          </select>
+        </div>
+      `;
+      const footer = `
+        <button class="btn btn-secondary" onclick="App.closeModal()">Batal</button>
+        <button class="btn btn-primary" onclick="prosesUpdateKelas()">Simpan Perubahan</button>
+      `;
+      App.openModal('Edit Rombel Kelas', content, footer);
+    }
+
+    function prosesUpdateKelas() {
+      const id = document.getElementById('editKelasId').value;
+      const nama = document.getElementById('editKelasNama').value.trim();
+      const waliKelas = document.getElementById('editKelasWali').value;
+
+      if (!nama) {
+        App.toast('Nama Rombel wajib diisi!', 'danger');
+        return;
+      }
+
+      const db = DB.getDB();
+      const idx = db.kelas.findIndex(k => k.id === id);
+      if (idx > -1) {
+        db.kelas[idx] = { id, nama, waliKelas };
+        DB.saveDB(db);
+        logKegiatan('Kelas', `Memperbarui data Kelas: ${nama}.`);
+        App.toast('Informasi Kelas diperbarui!', 'success');
+      }
+      App.closeModal();
+      renderPageContent('kelas');
+    }
+
+    function hapusKelas(id) {
+      tunjukkanKonfirmasi('Konfirmasi Hapus Kelas', 'Apakah Anda yakin ingin menghapus kelas ini?', function() {
+        const db = DB.getDB();
+        const k = db.kelas.find(item => item.id === id);
+        db.kelas = db.kelas.filter(k => k.id !== id);
+        DB.saveDB(db);
+        logKegiatan('Kelas', `Menghapus Kelas: ${k ? k.nama : id}.`);
+        App.toast('Kelas berhasil dihapus.', 'info');
+        renderPageContent('kelas');
+      });
+    }
+
+    /* ==========================================
+       LOGIKA CRUD - MATA PELAJARAN
+       ========================================== */
+    function tambahMapelModal() {
+      const content = `
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Nama Mata Pelajaran</label>
+          <input type="text" id="newMapelNama" class="form-control" placeholder="Contoh: Matematika, Seni Rupa, dsb.">
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Singkatan (Kode Singkat)</label>
+          <input type="text" id="newMapelSingkatan" class="form-control" placeholder="Contoh: MTK, SENI, PJOK">
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Kelompok Mata Pelajaran (Kurikulum Merdeka)</label>
+          <select id="newMapelKelompok">
+            <option value="A">Kelompok A (Umum / Akademik)</option>
+            <option value="B">Kelompok B (Seni, PJOK & Mulok)</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">KKTP / KKM Khusus Mapel (Opsional)</label>
+          <input type="number" id="newMapelKkm" class="form-control" placeholder="Kosongkan jika mengikuti KKM Sekolah">
+          <small style="color:var(--text-muted); display:block; margin-top:4px;">Kosongkan jika ingin mengikuti KKM default sekolah.</small>
+        </div>
+      `;
+      const footer = `
+        <button class="btn btn-secondary" onclick="App.closeModal()">Batal</button>
+        <button class="btn btn-primary" onclick="prosesSimpanMapel()">Simpan</button>
+      `;
+      App.openModal('Tambah Mata Pelajaran Baru', content, footer);
+    }
+
+    function prosesSimpanMapel() {
+      const nama = document.getElementById('newMapelNama').value.trim();
+      const singkatan = document.getElementById('newMapelSingkatan').value.trim().toUpperCase();
+      const kelompok = document.getElementById('newMapelKelompok').value;
+      const kkmInput = document.getElementById('newMapelKkm').value.trim();
+      const kkm = kkmInput === '' ? null : parseInt(kkmInput);
+
+      if (!nama || !singkatan) {
+        App.toast('Mohon lengkapi seluruh formulir!', 'danger');
+        return;
+      }
+
+      const db = DB.getDB();
+      const newId = 'M' + String(db.mapel.length + 1).padStart(3, '0');
+
+      db.mapel.push({ id: newId, nama, singkatan, kelompok, kkm });
+      DB.saveDB(db);
+
+      logKegiatan('Mapel', `Menambahkan Mata Pelajaran baru: ${nama} (${singkatan}) Kelompok ${kelompok}.`);
+      App.closeModal();
+      App.toast('Mata pelajaran baru berhasil ditambahkan!', 'success');
+      renderPageContent('mapel');
+    }
+
+    function editMapelModal(id) {
+      const db = DB.getDB();
+      const m = db.mapel.find(item => item.id === id);
+      if (!m) return;
+
+      const content = `
+        <input type="hidden" id="editMapelId" value="${m.id}">
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Nama Mata Pelajaran</label>
+          <input type="text" id="editMapelNama" class="form-control" value="${m.nama}">
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Singkatan (Kode Singkat)</label>
+          <input type="text" id="editMapelSingkatan" class="form-control" value="${m.singkatan}">
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Kelompok Mata Pelajaran (Kurikulum Merdeka)</label>
+          <select id="editMapelKelompok">
+            <option value="A" ${m.kelompok === 'A' ? 'selected' : ''}>Kelompok A (Umum / Akademik)</option>
+            <option value="B" ${m.kelompok === 'B' ? 'selected' : ''}>Kelompok B (Seni, PJOK & Mulok)</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">KKTP / KKM Khusus Mapel</label>
+          <input type="number" id="editMapelKkm" class="form-control" value="${m.kkm !== null && m.kkm !== undefined ? m.kkm : ''}" placeholder="Mengikuti KKM Sekolah">
+          <small style="color:var(--text-muted); display:block; margin-top:4px;">Kosongkan jika ingin mengikuti KKM default sekolah (${db.pengaturan.kkm}).</small>
+        </div>
+      `;
+      const footer = `
+        <button class="btn btn-secondary" onclick="App.closeModal()">Batal</button>
+        <button class="btn btn-primary" onclick="prosesUpdateMapel()">Simpan Perubahan</button>
+      `;
+      App.openModal('Edit Mata Pelajaran', content, footer);
+    }
+
+    function prosesUpdateMapel() {
+      const id = document.getElementById('editMapelId').value;
+      const nama = document.getElementById('editMapelNama').value.trim();
+      const singkatan = document.getElementById('editMapelSingkatan').value.trim().toUpperCase();
+      const kelompok = document.getElementById('editMapelKelompok').value;
+      const kkmInput = document.getElementById('editMapelKkm').value.trim();
+      const kkm = kkmInput === '' ? null : parseInt(kkmInput);
+
+      if (!nama || !singkatan) {
+        App.toast('Formulir edit tidak boleh kosong!', 'danger');
+        return;
+      }
+
+      const db = DB.getDB();
+      const idx = db.mapel.findIndex(m => m.id === id);
+      if (idx > -1) {
+        db.mapel[idx] = { id, nama, singkatan, kelompok, kkm };
+        DB.saveDB(db);
+        logKegiatan('Mapel', `Memperbarui Mata Pelajaran: ${nama} (${singkatan}).`);
+        App.toast('Mata pelajaran berhasil diperbarui!', 'success');
+      }
+      App.closeModal();
+      renderPageContent('mapel');
+    }
+
+    function hapusMapel(id) {
+      tunjukkanKonfirmasi('Konfirmasi Hapus Mata Pelajaran', 'Apakah Anda yakin ingin menghapus mata pelajaran ini?', function() {
+        const db = DB.getDB();
+        const m = db.mapel.find(item => item.id === id);
+        db.mapel = db.mapel.filter(m => m.id !== id);
+        DB.saveDB(db);
+        logKegiatan('Mapel', `Menghapus Mata Pelajaran: ${m ? m.nama : id}.`);
+        App.toast('Mata pelajaran berhasil dihapus.', 'info');
+        renderPageContent('mapel');
+      });
+    }
+
+    /* ==========================================
+       LOGIKA INPUT NILAI SISWA
+       ========================================== */
+    function loadFormInputNilai() {
+      const kelasId = document.getElementById('filterKelas').value;
+      const mapelId = document.getElementById('filterMapel').value;
+      const container = document.getElementById('nilaiInputSection');
+
+      if (!kelasId || !mapelId) {
+        container.innerHTML = `
+          <div class="card">
+            <div class="card-body" style="text-align:center; color:var(--text-muted);">
+              Silakan pilih Kelas dan Mata Pelajaran terlebih dahulu untuk menginput nilai.
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const db = DB.getDB();
+      const listSiswa = db.siswa.filter(s => s.kelas === kelasId);
+
+      if (listSiswa.length === 0) {
+        container.innerHTML = `
+          <div class="card">
+            <div class="card-body" style="text-align:center; color:var(--text-danger);">
+              Tidak ada data siswa terdaftar di kelas ini.
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Daftar Nilai Siswa</h3>
+            <button class="btn btn-primary" onclick="simpanSemuaNilai('${kelasId}', '${mapelId}')">💾 Simpan Semua Nilai</button>
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nama Siswa</th>
+                    <th style="width: 120px;">Formatif TP 1</th>
+                    <th style="width: 120px;">Formatif TP 2</th>
+                    <th style="width: 120px;">Sumatif LM</th>
+                    <th style="width: 120px;">SAS (Sumatif Akhir)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${listSiswa.map(s => {
+                    const snil = db.nilai.find(n => n.siswaId === s.id && n.mapelId === mapelId && n.kelas === kelasId) || { tp: [0, 0], slm: [0], sas: 0 };
+                    return `
+                      <tr>
+                        <td><strong>${s.nama}</strong></td>
+                        <td><input type="number" class="form-control score-input" data-siswa="${s.id}" data-type="tp0" value="${snil.tp[0] || 0}" min="0" max="100"></td>
+                        <td><input type="number" class="form-control score-input" data-siswa="${s.id}" data-type="tp1" value="${snil.tp[1] || 0}" min="0" max="100"></td>
+                        <td><input type="number" class="form-control score-input" data-siswa="${s.id}" data-type="slm" value="${snil.slm[0] || 0}" min="0" max="100"></td>
+                        <td><input type="number" class="form-control score-input" data-siswa="${s.id}" data-type="sas" value="${snil.sas || 0}" min="0" max="100"></td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function simpanSemuaNilai(kelasId, mapelId) {
+      const db = DB.getDB();
+      const inputs = document.querySelectorAll('.score-input');
+      
+      const tempData = {};
+
+      inputs.forEach(input => {
+        const siswaId = input.getAttribute('data-siswa');
+        const type = input.getAttribute('data-type');
+        const val = parseInt(input.value) || 0;
+
+        if (!tempData[siswaId]) {
+          tempData[siswaId] = { tp: [0, 0], slm: [0], sas: 0 };
+        }
+
+        if (type === 'tp0') tempData[siswaId].tp[0] = val;
+        if (type === 'tp1') tempData[siswaId].tp[1] = val;
+        if (type === 'slm') tempData[siswaId].slm[0] = val;
+        if (type === 'sas') tempData[siswaId].sas = val;
+      });
+
+      for (const sId in tempData) {
+        const val = tempData[sId];
+        const rataFormatif = (val.tp[0] + val.tp[1]) / 2;
+        const nilaiAkhir = Math.round((rataFormatif + val.slm[0] + val.sas) / 3);
+        
+        let predikat = 'D';
+        if (nilaiAkhir >= db.pengaturan.predikatA) predikat = 'A';
+        else if (nilaiAkhir >= db.pengaturan.predikatB) predikat = 'B';
+        else if (nilaiAkhir >= db.pengaturan.predikatC) predikat = 'C';
+
+        const idx = db.nilai.findIndex(n => n.siswaId === sId && n.mapelId === mapelId && n.kelas === kelasId);
+        const objNilai = {
+          siswaId: sId,
+          mapelId,
+          kelas: kelasId,
+          semester: db.pengaturan.semesterAktif,
+          tp: val.tp,
+          slm: val.slm,
+          sas: val.sas,
+          nilaiAkhir,
+          predikat
+        };
+
+        if (idx > -1) {
+          db.nilai[idx] = objNilai;
+        } else {
+          db.nilai.push(objNilai);
+        }
+      }
+
+      DB.saveDB(db);
+      logKegiatan('Nilai', `Memasukkan & menyimpan daftar nilai siswa Kelas: ${db.kelas.find(k => k.id === kelasId)?.nama} Mapel: ${db.mapel.find(m => m.id === mapelId)?.nama}.`);
+      App.toast('Seluruh nilai berhasil disimpan!', 'success');
+      loadFormInputNilai();
+    }
+
+    /* ==========================================
+       LOGIKA ABSENSI
+       ========================================== */
+    function loadAbsensiTable() {
+      const kelasId = document.getElementById('absenKelas').value;
+      const container = document.getElementById('absensiInputSection');
+
+      if (!kelasId) {
+        container.innerHTML = '';
+        return;
+      }
+
+      const db = DB.getDB();
+      const listSiswa = db.siswa.filter(s => s.kelas === kelasId);
+
+      container.innerHTML = `
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Pencatatan Kehadiran Siswa</h3>
+            <button class="btn btn-primary" onclick="simpanAbsensi('${kelasId}')">💾 Simpan Absensi</button>
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nama Siswa</th>
+                    <th style="width: 120px;">Sakit (hari)</th>
+                    <th style="width: 120px;">Izin (hari)</th>
+                    <th style="width: 120px;">Alfa (hari)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${listSiswa.map(s => {
+                    const sabs = db.absensi.find(a => a.siswaId === s.id && a.kelas === kelasId) || { sakit: 0, izin: 0, alfa: 0 };
+                    return `
+                      <tr>
+                        <td><strong>${s.nama}</strong></td>
+                        <td><input type="number" class="form-control abs-input" data-siswa="${s.id}" data-type="sakit" value="${sabs.sakit || 0}" min="0"></td>
+                        <td><input type="number" class="form-control abs-input" data-siswa="${s.id}" data-type="izin" value="${sabs.izin || 0}" min="0"></td>
+                        <td><input type="number" class="form-control abs-input" data-siswa="${s.id}" data-type="alfa" value="${sabs.alfa || 0}" min="0"></td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function simpanAbsensi(kelasId) {
+      const db = DB.getDB();
+      const inputs = document.querySelectorAll('.abs-input');
+      const tempAbs = {};
+
+      inputs.forEach(input => {
+        const sId = input.getAttribute('data-siswa');
+        const type = input.getAttribute('data-type');
+        const val = parseInt(input.value) || 0;
+
+        if (!tempAbs[sId]) {
+          tempAbs[sId] = { sakit: 0, izin: 0, alfa: 0 };
+        }
+        tempAbs[sId][type] = val;
+      });
+
+      for (const sId in tempAbs) {
+        const idx = db.absensi.findIndex(a => a.siswaId === sId && a.kelas === kelasId);
+        const objAbs = {
+          siswaId: sId,
+          kelas: kelasId,
+          semester: db.pengaturan.semesterAktif,
+          ...tempAbs[sId]
+        };
+
+        if (idx > -1) {
+          db.absensi[idx] = objAbs;
+        } else {
+          db.absensi.push(objAbs);
+        }
+      }
+
+      DB.saveDB(db);
+      logKegiatan('Absensi', `Menyimpan rekap kehadiran Kelas: ${db.kelas.find(k => k.id === kelasId)?.nama}.`);
+      App.toast('Kehadiran berhasil disimpan.', 'success');
+      loadAbsensiTable();
+    }
+
+    /* ==========================================
+       LOGIKA PENGATURAN
+       ========================================== */
+    function simpanPengaturan(event) {
+      event.preventDefault();
+      const db = DB.getDB();
+
+      db.pengaturan.namaSekolah = document.getElementById('pNamaSekolah').value;
+      db.pengaturan.npsn = document.getElementById('pNpsn').value;
+      db.pengaturan.tahunPelajaran = document.getElementById('pTp').value;
+      db.pengaturan.semesterAktif = document.getElementById('pSemester').value;
+      db.pengaturan.kkm = parseInt(document.getElementById('pKkm').value) || 75;
+      db.pengaturan.tanggalRapor = document.getElementById('pTanggalRapor').value;
+
+      DB.saveDB(db);
+      logKegiatan('Sistem', `Memperbarui pengaturan sekolah. KKM default diset: ${db.pengaturan.kkm}.`);
+      App.toast('Pengaturan berhasil disimpan!', 'success');
+      Layout.updateSidebarHTML();
+    }
+
+    /* ==========================================
+       LOGIKA UPDATE KENAIKAN KELAS (SEMESTER 2)
+       ========================================== */
+    function updateKenaikanSiswa(siswaId) {
+      const db = DB.getDB();
+      if (!db.kenaikan) db.kenaikan = [];
+
+      const status = document.getElementById('raporStatusKenaikan').value;
+      const targetKelas = document.getElementById('raporTargetKelas').value.trim();
+
+      const idx = db.kenaikan.findIndex(k => k.siswaId === siswaId);
+      const dataKenaikan = { siswaId, status, targetKelas };
+
+      if (idx > -1) {
+        db.kenaikan[idx] = dataKenaikan;
+      } else {
+        db.kenaikan.push(dataKenaikan);
+      }
+
+      DB.saveDB(db);
+      // Generate preview ulang tanpa toast agar responsif
+      const container = document.getElementById('raporPrintOutContainer');
+      if (container) {
+        generateRaporPreview(true);
+      }
+    }
+
+    /* ==========================================
+       LOGIKA RAPOR PREVIEW & CETAK (DINAMIS DENGAN KKM MAPEL)
+       ========================================== */
+    function generateRaporPreview(silent = false) {
+      const sId = document.getElementById('raporSiswa').value;
+      const container = document.getElementById('raporPreviewContainer');
+
+      if (!sId) {
+        container.innerHTML = '';
+        return;
+      }
+
+      const db = DB.getDB();
+      const siswa = db.siswa.find(s => s.id === sId);
+      const kelasObj = db.kelas.find(k => k.id === siswa.kelas);
+      const waliUser = db.users.find(u => u.id === (kelasObj?.waliKelas || '')) || { nama: '-', nip: '-' };
+      const kepsekUser = db.users.find(u => u.role === 'Kepala Sekolah') || { nama: '-', nip: '-' };
+      const abs = db.absensi.find(a => a.siswaId === sId && a.kelas === siswa.kelas) || { sakit: 0, izin: 0, alfa: 0 };
+      const listEkskul = (db.ekskul || []).filter(e => e.siswaId === sId);
+      const kenaikanObj = (db.kenaikan || []).find(k => k.siswaId === sId) || { status: 'Naik', targetKelas: 'Kelas 2' };
+
+      const listNilai = db.mapel.map(m => {
+        const score = db.nilai.find(n => n.siswaId === sId && n.mapelId === m.id);
+        const kkmEfektif = (m.kkm !== undefined && m.kkm !== null) ? m.kkm : db.pengaturan.kkm;
+        
+        return {
+          nama: m.nama,
+          nilai: score ? score.nilaiAkhir : '-',
+          predikat: score ? score.predikat : '-',
+          capaian: score && score.nilaiAkhir >= kkmEfektif 
+            ? `Menunjukkan pemahaman yang sangat baik dalam indikator capaian pembelajaran ${m.nama}.`
+            : `Perlu bimbingan intensif dan pemahaman lebih lanjut pada indikator capaian ${m.nama}.`
+        };
+      });
+
+      // Proses formatting tanggal rapor
+      let tglFormatted = '20 Juni 2026';
+      if (db.pengaturan.tanggalRapor) {
+        const d = new Date(db.pengaturan.tanggalRapor);
+        const bulanIndo = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+        tglFormatted = `${d.getDate()} ${bulanIndo[d.getMonth()]} ${d.getFullYear()}`;
+      }
+
+      // Panel Kenaikan Kelas di dalam editor preview saja
+      const panelKenaikanHtml = db.pengaturan.semesterAktif === '2' ? `
+        <div class="card no-print" style="margin-bottom:20px; border-left:4px solid var(--primary); background:var(--surface2);">
+          <div class="card-body">
+            <h4 style="font-weight:700; margin-bottom:10px; font-size:14px; color:var(--primary);">PENGATURAN KEPUTUSAN KENAIKAN KELAS (SEMESTER 2)</h4>
+            <div class="form-row">
+              <div>
+                <label class="form-label">Status</label>
+                <select id="raporStatusKenaikan" onchange="updateKenaikanSiswa('${sId}')">
+                  <option value="Naik" ${kenaikanObj.status === 'Naik' ? 'selected' : ''}>Naik Kelas</option>
+                  <option value="Tidak Naik" ${kenaikanObj.status === 'Tidak Naik' ? 'selected' : ''}>Tidak Naik Kelas</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label">Kelas Tujuan / Keterangan</label>
+                <input type="text" id="raporTargetKelas" class="form-control" value="${kenaikanObj.targetKelas}" onchange="updateKenaikanSiswa('${sId}')" placeholder="Contoh: Kelas 2">
+              </div>
+            </div>
+          </div>
+        </div>
+      ` : '';
+
+      // Logic Keputusan Kenaikan Kelas di Cetak Rapor
+      let kenaikanCetakHtml = '';
+      if (db.pengaturan.semesterAktif === '2') {
+        const statusKenaikanText = kenaikanObj.status === 'Naik' 
+          ? `<strong>NAIK</strong> ke tingkat: <strong>${kenaikanObj.targetKelas}</strong>`
+          : `<strong>TIDAK NAIK</strong> ke tingkat: <strong>${kenaikanObj.targetKelas}</strong>`;
+          
+        kenaikanCetakHtml = `
+          <div style="border: 2px solid #000; padding: 12px; margin-top: 15px; font-size: 13px; line-height: 1.5; font-family:'Times New Roman', Times, serif;">
+            <strong>Keputusan:</strong><br>
+            Berdasarkan pencapaian hasil belajar semester 1 dan semester 2, peserta didik dinyatakan:<br>
+            <span style="font-size: 14px; text-transform: uppercase; margin-top: 5px; display: block;">${statusKenaikanText}</span>
+          </div>
+        `;
+      }
+
+      const logoImgHtml = db.pengaturan.logo 
+        ? `<img src="${db.pengaturan.logo}" style="height: 80px; width: auto; max-width: 100px; object-fit: contain; margin-right: 15px;">` 
+        : '';
+
+      const ttdWaliHtml = db.pengaturan.ttdWali
+        ? `<img src="${db.pengaturan.ttdWali}" style="max-height: 60px; display: block; margin: 4px auto;">`
+        : `<div style="height:60px;"></div>`;
+
+      const ttdKepsekHtml = db.pengaturan.ttdKepsek
+        ? `<img src="${db.pengaturan.ttdKepsek}" style="max-height: 60px; display: block; margin: 4px auto;">`
+        : `<div style="height:60px;"></div>`;
+
+      const raporHtml = `
+        ${panelKenaikanHtml}
+
+        <div class="rapor-frame" id="raporPrintOut" style="margin-top:0px;">
+          <!-- KOP SURAT FORMAL JIKA ADA LOGO -->
+          <div style="display: flex; align-items: center; justify-content: center; margin-bottom: 20px; border-bottom: 3px double #000; padding-bottom: 10px;">
+            ${logoImgHtml}
+            <div style="text-align: center; flex: 1;">
+              <span style="font-size: 14px; font-weight: bold; text-transform: uppercase;">PEMERINTAH KABUPATEN BANYUMAS</span><br>
+              <span style="font-size: 16px; font-weight: bold; text-transform: uppercase;">DINAS PENDIDIKAN</span><br>
+              <span style="font-size: 18px; font-weight: bold; text-transform: uppercase;">${db.pengaturan.namaSekolah}</span><br>
+              <span style="font-size: 11px; font-style: italic;">Kecamatan Purwojati, Kabupaten Banyumas, Provinsi Jawa Tengah</span>
+            </div>
+          </div>
+
+          <div class="rapor-header-title" style="margin-top: 10px;">
+            LAPORAN HASIL BELAJAR (RAPOR)<br>
+            SEKOLAH DASAR (SD)<br>
+            KURIKULUM MERDEKA
+          </div>
+
+          <table class="rapor-meta-table">
+            <tr>
+              <td><strong>Nama Peserta Didik</strong></td><td>:</td><td>${siswa.nama}</td>
+              <td><strong>Kelas</strong></td><td>:</td><td>${kelasObj?.nama || 'Kelas Lain'}</td>
+            </tr>
+            <tr>
+              <td><strong>NISN / NIS</strong></td><td>:</td><td>${siswa.nisn} / ${siswa.nis}</td>
+              <td><strong>Semester</strong></td><td>:</td><td>${db.pengaturan.semesterAktif}</td>
+            </tr>
+            <tr>
+              <td><strong>Nama Sekolah</strong></td><td>:</td><td>${db.pengaturan.namaSekolah}</td>
+              <td><strong>Tahun Pelajaran</strong></td><td>:</td><td>${db.pengaturan.tahunPelajaran}</td>
+            </tr>
+          </table>
+
+          <table class="rapor-table">
+            <thead>
+              <tr>
+                <th style="width: 50px;">No</th>
+                <th>Mata Pelajaran</th>
+                <th style="width: 80px; text-align:center;">Nilai Akhir</th>
+                <th style="width: 80px; text-align:center;">Predikat</th>
+                <th>Capaian Kompetensi</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${listNilai.map((n, i) => `
+                <tr>
+                  <td style="text-align:center;">${i+1}</td>
+                  <td><strong>${n.nama}</strong></td>
+                  <td style="text-align:center; font-weight:bold;">${n.nilai}</td>
+                  <td style="text-align:center;"><span class="badge badge-info">${n.predikat}</span></td>
+                  <td>${n.capaian}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+
+          <!-- SECTION EKSTRAKURIKULER -->
+          <div style="font-size:13px; font-weight:bold; margin-bottom:10px; margin-top:20px; text-transform: uppercase; border-bottom: 1px solid #000; padding-bottom: 2px;">EKSTRAKURIKULER</div>
+          <table class="rapor-table" style="margin-top:5px;">
+            <thead>
+              <tr>
+                <th style="width: 50px;">No</th>
+                <th style="width: 250px;">Kegiatan Ekstrakurikuler</th>
+                <th style="width: 100px; text-align:center;">Nilai Predikat</th>
+                <th>Keterangan / Deskripsi Capaian</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${listEkskul.length === 0 ? `
+                <tr><td colspan="4" style="text-align:center; color:#555;">Tidak mengikuti kegiatan ekstrakurikuler.</td></tr>
+              ` : listEkskul.map((e, idx) => `
+                <tr>
+                  <td style="text-align:center;">${idx+1}</td>
+                  <td><strong>${e.kegiatan}</strong></td>
+                  <td style="text-align:center; font-weight:bold;">${e.nilai}</td>
+                  <td>${e.keterangan}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+
+          <div style="font-size:13px; font-weight:bold; margin-bottom:10px; margin-top:20px; text-transform: uppercase; border-bottom: 1px solid #000; padding-bottom: 2px;">KETIDAKHADIRAN</div>
+          <table class="rapor-table" style="width: 350px; margin-top: 5px;">
+            <tr><td>Sakit</td><td style="text-align:center; font-weight:bold;">${abs.sakit} Hari</td></tr>
+            <tr><td>Izin</td><td style="text-align:center; font-weight:bold;">${abs.izin} Hari</td></tr>
+            <tr><td>Tanpa Keterangan (Alfa)</td><td style="text-align:center; font-weight:bold;">${abs.alfa} Hari</td></tr>
+          </table>
+
+          <!-- KEPUTUSAN KENAIKAN KELAS -->
+          ${kenaikanCetakHtml}
+
+          <!-- TANDA TANGAN 3 KOLOM SEJAJAR -->
+          <div class="rapor-footer-section" style="display:flex; justify-content:space-between; margin-top: 40px; font-size:13px; font-family:'Times New Roman', Times, serif; text-align:center;">
+            <div class="signature-box" style="width:200px;">
+              Mengetahui,<br>
+              Orang Tua / Wali Siswa
+              <div style="height:60px;"></div>
+              ( ......................................... )
+            </div>
+            
+            <div class="signature-box" style="width:240px;">
+              Mengetahui,<br>
+              Kepala Sekolah
+              ${ttdKepsekHtml}
+              <strong><u>${kepsekUser.nama}</u></strong><br>
+              NIP. ${kepsekUser.nip}
+            </div>
+
+            <div class="signature-box" style="width:240px;">
+              Purwojati, ${tglFormatted}<br>
+              Wali Kelas
+              ${ttdWaliHtml}
+              <strong><u>${waliUser.nama}</u></strong><br>
+              NIP. ${waliUser.nip}
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-top:20px;" class="no-print">
+          <button class="btn btn-primary" onclick="cetakRaporDoc()">🖨️ Cetak Rapor (A4)</button>
+        </div>
+      `;
+
+      if (silent) {
+        // Hanya update bagian cetak rapor tanpa me-render ulang seluruh container untuk menjaga fokus input
+        const raporOut = document.getElementById('raporPrintOut');
+        if (raporOut) {
+          const wrapperTemp = document.createElement('div');
+          wrapperTemp.innerHTML = raporHtml;
+          const freshRapor = wrapperTemp.querySelector('#raporPrintOut');
+          if (freshRapor) {
+            raporOut.innerHTML = freshRapor.innerHTML;
+          }
+        }
+      } else {
+        container.innerHTML = raporHtml;
+      }
+    }
+
+    function cetakRaporDoc() {
+      const contentToPrint = document.getElementById('raporPrintOut').innerHTML;
+      const printArea = document.getElementById('printArea');
+      
+      printArea.innerHTML = contentToPrint;
+      window.print();
+    }
+
+    /* ==========================================
+       INITIALIZER JALAN PERTAMA KALI
+       ========================================== */
+    window.onload = function() {
+      App.init();
+    };
+  </script>
+</body>
+</html>
